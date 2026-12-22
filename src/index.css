@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* ---- Theme tokens (Tailwind v4) ---- */
+@theme {
+  --color-primary: #060b14;      /* page background: ink navy */
+  --color-secondary: #9fb0c8;    /* muted text */
+  --color-tertiary: #0e1828;     /* cards / panels */
+  --color-black-100: #0a121f;
+  --color-black-200: #070d17;
+  --color-white-100: #f3f3f3;
+  --color-accent: #ff7a59;       /* sunrise coral */
+  --color-accent-2: #ffd27d;     /* sunrise gold */
+
+  --font-sans: "Poppins", system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+  --shadow-card: 0px 35px 120px -15px #000;
+}
+
+/* ---- Base ---- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-primary);
+  color: var(--color-white-100);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Reusable composition utilities ---- */
+@layer components {
+  .hero-gradient {
+    background: linear-gradient(180deg, rgba(145, 94, 255, 0.18) 0%, rgba(5, 8, 22, 0) 60%);
+  }
+
+  .violet-gradient {
+    background: #804dee;
+    background: linear-gradient(-90deg, #804dee 0%, rgba(60, 51, 80, 0) 100%);
+  }
+
+  .green-pink-gradient {
+    background: "#00cea8";
+    background: linear-gradient(90.13deg, #00cea8 1.9%, #bf61ff 97.5%);
+  }
+
+  .section-padding {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  @media (min-width: 640px) {
+    .section-padding {
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+
+  .section-heading {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  @media (min-width: 640px) {
+    .section-heading { font-size: 3rem; }
+  }
+
+  .section-subtext {
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+  }
+  @media (min-width: 640px) {
+    .section-subtext { font-size: 1.125rem; }
+  }
+}
+
+/* 3D canvas loading spinner */
+.canvas-loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--color-accent);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: canvas-rotate 1s linear infinite;
+}
+@keyframes canvas-rotate {
+  100% { transform: rotate(360deg); }
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-primary); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-tertiary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+/* ---- Ward 13 "lights off" mode (toggled by Ward13Toggle) ---- */
+.ward13 {
+  --color-primary: #070303;
+  --color-tertiary: #1a0c0c;
+  --color-black-100: #120808;
+  --color-accent: #ff3b3b;
+  --color-accent-2: #ff9b6b;
+}
+/* flashlight: dark everywhere except a circle around the pointer */
+.ward13 body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 40%), transparent 0, rgba(0, 0, 0, 0.72) 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ward13 .section-heading { animation: ward13-flicker 4s infinite; }
+}
+@keyframes ward13-flicker {
+  0%, 91%, 95%, 100% { opacity: 1; }
+  93%, 97% { opacity: 0.35; }
+}
+
+/* ---- Hero ---- */
+/* The disc is page-coloured, so only its lit rim shows and it blends into the next section. */
+.horizon {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 150px);
+  width: max(240vw, 2000px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--color-primary);
+  border-top: 2px solid color-mix(in srgb, var(--color-accent-2) 80%, white);
+  box-shadow:
+    0 -6px 30px color-mix(in srgb, var(--color-accent-2) 60%, transparent),
+    0 -40px 140px color-mix(in srgb, var(--color-accent) 55%, transparent),
+    0 -120px 320px color-mix(in srgb, var(--color-accent) 22%, transparent),
+    inset 0 40px 90px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+.caret { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.7s both; }
+  .drift { animation: drift 7s ease-in-out infinite; }
+  .scroll-dot { animation: scroll-dot 1.5s ease-in-out infinite; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes drift { 50% { transform: translateY(-10px); } }
+@keyframes scroll-dot { 50% { transform: translateY(18px); } }
